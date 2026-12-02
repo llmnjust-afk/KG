@@ -38,3 +38,7 @@ data/synthetic/
 
 # Large per-query prediction dumps; summaries and per-query tables are kept
 results/**/predictions.jsonl
+
+# Multi-seed sweep corpora (regenerate with scripts/multiseed.sh)
+data/multiseed/
+data/scale/

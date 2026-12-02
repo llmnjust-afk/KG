@@ -25,11 +25,13 @@ Metric names, output fields and the CLI epilogue all say *relevance*, never
 | Item | State |
 |---|---|
 | Core implementation | **complete** — schema, TEKG, leakage control, 5 baselines, TERGRA, 5 ablations, evaluator, CLI |
-| Minimal end-to-end flow | **verified** — `kgor verify`, 31 tests, full 48-query run on CPU |
+| Minimal end-to-end flow | **verified** — `kgor verify`, 31 tests, full run on CPU |
 | Real-data experiment | **not done** — no redistributable real corpus is bundled; adapters are defined but untested |
+| Multi-seed experiment | **done** — 200 queries x 5 seeds x 11 methods, paired 95% CIs, per-seed leakage audits |
 | Research effect validated | **no** — every number below comes from a *synthetic* corpus with a known latent process |
 
-Runs ~3 minutes end to end on a laptop CPU, no GPU, no network, no API calls.
+48-query pipeline runs in ~3 minutes on a laptop CPU; the 5-seed 200-query sweep in
+~25 minutes. No GPU, no network, no API calls.
 
 ---
 
@@ -52,6 +54,13 @@ kgor run          --config configs/default.yaml --methods all --scene test --run
 ```
 
 `scripts/quickstart.sh` runs exactly the block above.
+
+Multi-seed experiment (the numbers in the next section):
+
+```bash
+bash scripts/multiseed.sh              # 5 seeds x (generate, graph, all, test), ~4.5 min each
+python3 scripts/aggregate_multiseed.py # mean ± SD + paired 95% CIs -> results/multiseed/aggregate.md
+```
 
 ### Run a single method or one ablation
 
@@ -96,32 +105,60 @@ visible observations ──► changepoint τ  ──► temporal kernel around 
 
 ---
 
-## Headline numbers (synthetic corpus, 48 queries, CPU)
+## Headline numbers (synthetic corpus, 200 queries x 5 seeds, CPU)
 
-Full table in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md). `all` scene:
+Primary evidence: 5 independent seeds (13/29/47/71/97), each with its own corpus,
+graph and temporal split; 200 queries per seed, 136 of them with reference evidence.
+Cells are mean ± SD across seeds. Full tables, per-seed audits and paired tests are in
+[`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) §5.
 
-| method | macro-F1 | loc-MAE (d) | R@5 | MRR |
-|---|---|---|---|---|
-| **tergra** | 0.837 | 2.31 | **1.000** | **0.923** |
-| tergra_no_graph | 0.837 | 2.31 | 0.696 | 0.475 |
-| tergra_no_changepoint | 0.837 | 2.31 | 0.982 | 0.661 |
-| graph_community | 0.281 | 12.94 | 0.714 | 0.340 |
-| lsa_dense | 0.521 | 1.87 | 0.429 | 0.285 |
-| bm25 | 0.661 | 1.34 | 0.179 | 0.161 |
-| recent | 0.198 | 20.03 | 0.000 | 0.000 |
+| method | macro-F1 | loc-MAE (d) | R@5 | MRR | localised |
+|---|---|---|---|---|---|
+| **tergra** | 0.79 ± 0.03 | 2.37 ± 0.57 | **0.94 ± 0.02** | **0.88 ± 0.04** | 134/136 |
+| tergra_no_graph | 0.79 ± 0.03 | 2.37 ± 0.57 | 0.41 ± 0.04 | 0.33 ± 0.03 | 134/136 |
+| tergra_no_changepoint | 0.79 ± 0.03 | 2.37 ± 0.57 | 0.95 ± 0.02 | 0.68 ± 0.03 | 134/136 |
+| tergra_no_temporal | 0.79 ± 0.03 | 2.37 ± 0.57 | 0.99 ± 0.00 | 0.88 ± 0.02 | 134/136 |
+| tergra_no_shift | 0.79 ± 0.03 | 2.37 ± 0.57 | 0.94 ± 0.03 | 0.87 ± 0.03 | 134/136 |
+| graph_community | 0.34 ± 0.03 | 8.09 ± 1.59 | 0.85 ± 0.03 | 0.34 ± 0.01 | 46/136 |
+| lsa_dense | 0.52 ± 0.03 | 3.04 ± 0.41 | 0.51 ± 0.03 | 0.29 ± 0.02 | 60/136 |
+| bm25 | 0.57 ± 0.04 | 2.66 ± 0.42 | 0.59 ± 0.03 | 0.31 ± 0.02 | 68/136 |
+| changepoint_only | 0.79 ± 0.03 | 2.37 ± 0.57 | 0.04 ± 0.02 | 0.03 ± 0.01 | 134/136 |
+| recent | 0.15 ± 0.02 | 24.67 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0/136 |
+
+Paired MRR difference against `tergra` on the same seed and corpus (95% CI over 5 seeds):
+
+| comparison | ΔMRR | 95% CI | seeds where `tergra` wins |
+|---|---|---|---|
+| vs `tergra_no_graph` | +0.543 | [+0.476, +0.611] | 5/5 |
+| vs `graph_community` | +0.533 | [+0.493, +0.573] | 5/5 |
+| vs `bm25` | +0.569 | [+0.500, +0.639] | 5/5 |
+| vs `tergra_no_changepoint` | +0.195 | [+0.161, +0.229] | 5/5 |
+| vs `tergra_no_shift` | +0.008 | [-0.012, +0.029] | 4/5 |
+| vs `tergra_no_temporal` | -0.006 | [-0.041, +0.029] | 2/5 |
 
 Reading these honestly:
 
-- The **graph component is the single largest contributor** (−0.45 MRR when removed);
-  conditioning on the changepoint is second (−0.26 MRR).
-- The **`shift` component contributes nothing** (identical to full). It is kept
-  because it is part of the stated design and because a null result is a result;
-  do not describe it as a contribution.
-- `loc-MAE` is only defined on queries a method actually localises, so `bm25`'s
-  smaller MAE is measured on a much easier, much smaller subset (26 of 28 positives vs 13 of 28).
-  It is not a win.
-- These are **synthetic** numbers. They validate plumbing and relative behaviour,
-  not real-world effectiveness.
+- **The graph is the mechanism.** Without it MRR drops 0.88 → 0.33 on every seed.
+  The static community control (`graph_community`, MRR 0.34, R@10 1.00) separates
+  "has a graph" from "uses a graph relative to a detected change": it finds the right
+  events but cannot rank them first, so a graph alone is not enough.
+- **Changepoint conditioning is real but second** (−0.195 MRR, 5/5 seeds).
+- **Two of the four scored components carry no measurable signal** at this scale:
+  `shift` (+0.008, CI spans zero) and `temporal` (−0.006, i.e. removing it does not
+  hurt). Both are implemented and kept for design completeness; neither may be
+  presented as a contribution. Only `graph` and changepoint conditioning survive.
+- **macro-F1 is identical across all TERGRA variants by construction** (shared
+  reversal head). The graph changes *which events are ranked*, not *whether a reversal
+  is detected*. Any paper text must keep those two claims separate.
+- **`loc-MAE` comparisons across families are not like-for-like.** It is defined only
+  on queries a method localises: `tergra` covers 134/136 positives, `bm25` 68,
+  `lsa_dense` 60, `graph_community` 46. Lower MAE on a smaller, easier subset is not a win.
+- These are **synthetic** numbers from a known latent process. They establish
+  plumbing, relative behaviour and variance, not real-world effectiveness.
+
+Single-run 48-query tables are in `docs/EXPERIMENTS.md` §3–§4 and are superseded
+by the numbers above wherever they disagree (they do: at 48 queries `temporal`
+looked helpful; at 200 queries the effect vanishes).
 
 ---
 
@@ -145,7 +182,7 @@ src/kgor/
     retrieval.py     recent / bm25 / lsa_dense / graph_community
     tergra.py        TERGRA + changepoint-only ablation
   eval/metrics.py    macro-F1, localisation MAE, R@k, MRR, nDCG, bootstrap CI
-configs/             default.yaml, tiny.yaml, example.yaml
+configs/             default.yaml (48 q), scale.yaml (200 q x 5 seeds), tiny.yaml, example.yaml
 data/example/        ~250 KB committed sample corpus
 docs/                task definition, design, data format, baselines, experiments
 tests/               31 tests (metrics, changepoints, leakage, graph, end-to-end)

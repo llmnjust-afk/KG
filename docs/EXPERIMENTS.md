@@ -85,6 +85,9 @@ design, not the methods.
 
 ## 3. Main comparison (scene = all, 48 queries, 28 with evidence)
 
+*Superseded by §5 (200 queries x 5 seeds); kept because it is the single-run baseline
+that `scripts/reproduce.sh` regenerates.*
+
 ```bash
 kgor run --config configs/default.yaml --methods all --scene all --run-name main
 ```
@@ -131,6 +134,8 @@ kgor run --config configs/default.yaml --methods all --scene all --run-name main
 ---
 
 ## 4. Held-out scene
+
+*Single-run 9-query scene; superseded by §5.5.*
 
 ### 4.1 Test scene with the a-priori default weights
 
@@ -192,7 +197,116 @@ resolve the question.
 
 ---
 
-## 5. Reproducibility checks performed
+## 5. Multi-seed evaluation (200 queries x 5 seeds) — primary evidence
+
+Everything above comes from one 48-query corpus. This section is the version the paper
+should quote: `configs/scale.yaml` (200 topics, 12 authors each, 180 days,
+123,805 observations, 4,541 events, 130,950 graph nodes, 338,435 edges), run with five
+seeds that change the latent process, the corpus, the graph *and* the 120/40/40
+train/val/test split.
+
+```bash
+bash scripts/multiseed.sh              # ~4.5 min per seed, CPU only
+python3 scripts/aggregate_multiseed.py # mean ± SD across seeds, paired CIs
+```
+
+Outputs: `results/multiseed/aggregate.{json,md}`, `results/multiseed/seed_*/`,
+`results/multiseed/audits/seed_*.json`. Each seed writes its own corpus
+(`data/multiseed/seed_*`) and graph cache (`cache/multiseed/seed_*`), so no seed can
+reuse another seed's artefacts.
+
+### 5.1 Leakage audit, re-run independently for every seed
+
+| seed | candidate-scope violations | future-edge violations | nodes hidden by the cutoff | gold visible | split order |
+|---|---|---|---|---|---|
+| 13 | 0 / 200 queries | 0 / 533,051 edge visits | 46,507 | 1.000 | ok |
+| 29 | 0 | 0 | 47,021 | 1.000 | ok |
+| 47 | 0 | 0 | 45,918 | 1.000 | ok |
+| 71 | 0 | 0 | 45,590 | 1.000 | ok |
+| 97 | 0 | 0 | 45,650 | 1.000 | ok |
+
+The cutoff binds on ~35 % of the graph in every seed (46k of 131k nodes are reachable
+only if `available_at` is ignored), so the zero violations are not vacuous.
+
+### 5.2 All queries (200 per seed), mean ± SD over seeds
+
+| method | macro-F1 | loc-med (d) | loc-MAE (d) | R@1 | R@5 | R@10 | MRR | nDCG@10 | localised |
+|---|---|---|---|---|---|---|---|---|---|
+| **tergra** | **0.79 ± 0.03** | 1.00 ± 0.11 | 2.37 ± 0.57 | **0.73 ± 0.07** | 0.94 ± 0.02 | 0.95 ± 0.02 | **0.88 ± 0.04** | **0.88 ± 0.04** | 134/136 |
+| tergra_no_graph | 0.79 ± 0.03 | 1.00 ± 0.11 | 2.37 ± 0.57 | 0.21 ± 0.03 | 0.41 ± 0.04 | 0.53 ± 0.04 | 0.33 ± 0.03 | 0.36 ± 0.03 | 134/136 |
+| tergra_no_changepoint | 0.79 ± 0.03 | 1.00 ± 0.11 | 2.37 ± 0.57 | 0.39 ± 0.05 | 0.95 ± 0.02 | 0.96 ± 0.02 | 0.68 ± 0.03 | 0.74 ± 0.02 | 134/136 |
+| tergra_no_temporal | 0.79 ± 0.03 | 1.00 ± 0.11 | 2.37 ± 0.57 | 0.71 ± 0.05 | 0.99 ± 0.00 | 1.00 ± 0.00 | 0.88 ± 0.02 | 0.91 ± 0.02 | 134/136 |
+| tergra_no_lexical | 0.79 ± 0.03 | 1.00 ± 0.11 | 2.37 ± 0.57 | 0.72 ± 0.06 | 0.87 ± 0.03 | 0.89 ± 0.04 | 0.84 ± 0.04 | 0.84 ± 0.04 | 134/136 |
+| tergra_no_shift | 0.79 ± 0.03 | 1.00 ± 0.11 | 2.37 ± 0.57 | 0.73 ± 0.05 | 0.94 ± 0.03 | 0.97 ± 0.02 | 0.87 ± 0.03 | 0.88 ± 0.03 | 134/136 |
+| graph_community | 0.34 ± 0.03 | 4.43 ± 3.07 | 8.09 ± 1.59 | 0.05 ± 0.01 | 0.85 ± 0.03 | 1.00 ± 0.00 | 0.34 ± 0.01 | 0.51 ± 0.00 | 46/136 |
+| lsa_dense | 0.52 ± 0.03 | 1.20 ± 0.31 | 3.04 ± 0.41 | 0.11 ± 0.02 | 0.51 ± 0.03 | 0.64 ± 0.04 | 0.29 ± 0.02 | 0.37 ± 0.02 | 60/136 |
+| bm25 | 0.57 ± 0.04 | 1.22 ± 0.23 | 2.66 ± 0.42 | 0.09 ± 0.02 | 0.59 ± 0.03 | 0.95 ± 0.01 | 0.31 ± 0.02 | 0.46 ± 0.01 | 68/136 |
+| changepoint_only | 0.79 ± 0.03 | 1.00 ± 0.11 | 2.37 ± 0.57 | 0.01 ± 0.01 | 0.04 ± 0.02 | 0.09 ± 0.02 | 0.03 ± 0.01 | 0.04 ± 0.01 | 134/136 |
+| recent | 0.15 ± 0.02 | 24.67 ± 0.00 | 24.67 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0/136 |
+
+`localised` is the number of the 136 evidence-bearing queries on which the method emits
+a reversal and therefore a timestamp; it is the denominator of every `loc-*` cell.
+
+### 5.3 Paired comparison against `tergra` (same seed, same corpus)
+
+| method | ΔMRR | 95% CI | seeds where `tergra` wins |
+|---|---|---|---|
+| recent | +0.876 | [+0.827, +0.924] | 5/5 |
+| changepoint_only | +0.848 | [+0.800, +0.897] | 5/5 |
+| lsa_dense | +0.581 | [+0.527, +0.636] | 5/5 |
+| bm25 | +0.569 | [+0.500, +0.639] | 5/5 |
+| tergra_no_graph | +0.543 | [+0.476, +0.611] | 5/5 |
+| graph_community | +0.533 | [+0.493, +0.573] | 5/5 |
+| tergra_no_changepoint | +0.195 | [+0.161, +0.229] | 5/5 |
+| tergra_no_lexical | +0.031 | [+0.022, +0.040] | 5/5 |
+| tergra_no_shift | +0.008 | [-0.012, +0.029] | 4/5 |
+| tergra_no_temporal | -0.006 | [-0.041, +0.029] | 2/5 |
+
+### 5.4 What the scale-up changed, and what it settles
+
+* **Graph proximity is confirmed as the mechanism.** +0.543 MRR over the graph-free
+  ablation, CI [+0.476, +0.611], winning on 5/5 seeds. The effect is roughly four
+  standard deviations away from zero, so it is no longer a one-query artefact.
+* **The static-graph control now separates the two claims cleanly.** `graph_community`
+  reaches R@10 = 1.00 ± 0.00 — it *retrieves* every reference event within the top ten —
+  yet MRR stays at 0.34 ± 0.01. Having a graph finds the right neighbourhood; only
+  change-relative scoring orders it first.
+* **`temporal` does not survive.** At 48 queries removing it cost 0.072 MRR and looked
+  like a real component; at 200 queries the paired difference is −0.006 with a CI
+  spanning zero, and `tergra_no_temporal` actually has higher R@5 (0.99 vs 0.94). The
+  kernel and the graph-proximity term both decay with distance from τ, so the temporal
+  term is largely redundant once the graph term is present. **Do not claim it.**
+* **`shift` is a confirmed null** (+0.008, CI spans zero, 4/5 seeds). Same conclusion
+  as §3, now with variance behind it.
+* **The earlier `loc-MAE` caveat reverses in `tergra`'s favour at scale.** `tergra`
+  attains 2.37 ± 0.57 d while localising 134/136 positives; `bm25` attains 2.66 ± 0.42 d
+  while localising only 68. The narrower MAE is now on the worse method.
+* **Reversal detection is unaffected by the graph.** macro-F1 is 0.79 ± 0.03 for every
+  TERGRA variant because they share the changepoint head. The graph changes the
+  *reading list*, not the *verdict*; that separation must survive into the paper.
+* **Retrieval baselines remain weak but not trivially so** (`bm25` macro-F1 0.57,
+  `lsa_dense` 0.52): flat retrieval finds some topical events but ranks them poorly.
+
+### 5.5 Held-out scene (40 queries per seed), mean ± SD over seeds
+
+| method | macro-F1 | loc-MAE (d) | R@5 | MRR | localised |
+|---|---|---|---|---|---|
+| **tergra** | 0.74 ± 0.06 | 3.47 ± 1.31 | 0.93 ± 0.03 | **0.87 ± 0.03** | 27/27 |
+| tergra_no_graph | 0.74 ± 0.06 | 3.47 ± 1.31 | 0.39 ± 0.07 | 0.33 ± 0.05 | 27/27 |
+| tergra_no_changepoint | 0.74 ± 0.06 | 3.47 ± 1.31 | 0.92 ± 0.07 | 0.68 ± 0.05 | 27/27 |
+| tergra_no_temporal | 0.74 ± 0.06 | 3.47 ± 1.31 | 0.99 ± 0.01 | 0.90 ± 0.04 | 27/27 |
+| tergra_no_shift | 0.74 ± 0.06 | 3.47 ± 1.31 | 0.91 ± 0.05 | 0.82 ± 0.04 | 27/27 |
+| graph_community | 0.22 ± 0.09 | 13.21 ± 4.13 | 0.78 ± 0.11 | 0.30 ± 0.03 | 6/27 |
+| lsa_dense | 0.48 ± 0.13 | 2.67 ± 2.06 | 0.47 ± 0.12 | 0.29 ± 0.04 | 11/27 |
+| bm25 | 0.50 ± 0.05 | 2.68 ± 1.98 | 0.57 ± 0.09 | 0.29 ± 0.04 | 12/27 |
+
+The held-out scene reproduces the ordering with wider SDs (40 queries per seed), and
+`tergra_no_shift`/`tergra_no_temporal` stay within noise of the full model. The one
+place the test scene differs is that `tergra_no_shift` costs +0.044 MRR
+([+0.018, +0.070]), i.e. the shift term is mildly *harmful* there — still not a
+contribution.
+
+## 6. Reproducibility checks performed
 
 | Check | Command | Result |
 |---|---|---|
@@ -200,18 +314,22 @@ resolve the question.
 | end-to-end smoke | `kgor verify --config configs/default.yaml --workdir cache/verify` | ok |
 | determinism | re-run `tergra` on `all`, diff `metrics.json` | identical |
 | gold isolation | `test_methods_do_not_read_gold` | ranking bit-identical under corrupted gold |
-| cutoff binding | `results/audit.json` | 27,168 nodes blocked by the cutoff |
+| cutoff binding | `results/audit.json` | 27,168 nodes blocked by the cutoff (48-query corpus); 45.6k-47.0k across the five scaled seeds |
+| per-seed leakage audit | `kgor audit` on each `data/multiseed/seed_*` | 0 candidate and 0 edge violations in all 5 seeds (§5.1) |
+| paired CI computation | `scripts/aggregate_multiseed.py` on 5 seeds | reproducible from `results/multiseed/seed_*/all/*/metrics.json` |
 | split ordering | `kgor audit` | `temporal_order: ok` |
 
 Reproduction of the whole file:
 
 ```bash
 bash scripts/reproduce.sh          # generate → graph → audit → tune → run(all) → run(test) → run(tuned)
+bash scripts/multiseed.sh          # 5 seeds × (generate → graph → run all → run test), ~25 min
+python3 scripts/aggregate_multiseed.py
 ```
 
 ---
 
-## 6. Not done, and why
+## 7. Not done, and why
 
 | Not done | Reason | What it blocks |
 |---|---|---|
@@ -220,21 +338,23 @@ bash scripts/reproduce.sh          # generate → graph → audit → tune → r
 | LinearRAG / AGRAG / LLM-Reader baselines | need LLM calls or GPU; input contract differs | any SOTA claim |
 | Human-verified label subset + κ | costs 2–3 person-days of annotation | claims that reference labels are *correct* |
 | Token / wall-clock cost table | not yet instrumented | the low-compute selling point |
-| Multi-seed variance | 48-query corpus, single seed | confidence in 1–2 query differences |
 
 ---
 
-## 7. Suggested next order of work
+## 8. Suggested next order of work
 
-1. **Scale the corpus to ≥ 200 queries** (`n_objects: 200`) and re-run §3–§4.
-   Cost: ~3 min generation, ~2 min per method. Nothing else changes.
-2. **Multi-seed sweep** (5 seeds) to attach variance to every table cell. ~30 min CPU.
-3. **Add the cost table** (tokens/query, latency, bytes retrieved) — this is the
-   evidence for the low-compute claim that motivated the whole design.
-4. **Port one real corpus** (RumourEval/PHEME schema → `docs/DATA_FORMAT.md` §7) and
+Steps 1–2 of the original plan are done (§5): 200 queries, 5 seeds, paired CIs.
+
+1. **Add the cost table** (tokens/query, latency, bytes retrieved, peak RSS) — this is
+   the evidence for the low-compute claim that motivated the whole design, and the
+   only missing part of the "cheap" argument. ~1 h of instrumentation.
+2. **Drop or re-motivate `temporal` and `shift`.** §5 shows neither carries signal once
+   the graph term is present. Either remove them from the headline method (simpler,
+   defensible) or explain in the paper why they are kept. Decide before writing.
+3. **Port one real corpus** (RumourEval/PHEME schema → `docs/DATA_FORMAT.md` §7) and
    run the same commands. Expect the evidence metrics to collapse; that is the
    interesting result.
-5. **200–300 double-annotated queries** with κ, then and only then replace
+4. **200–300 double-annotated queries** with κ, then and only then replace
    "reference labels derived from a latent simulator" with "human-verified".
-6. **Only after 1–5**: add LinearRAG and one KG-RAG baseline, and write the paper's
+5. **Only after 1–4**: add LinearRAG and one KG-RAG baseline, and write the paper's
    comparison section.

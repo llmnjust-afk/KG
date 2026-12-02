@@ -1,0 +1,54 @@
+# Scaled corpus for multi-seed evaluation (step 1-2 of the work plan).
+# 200 queries, same protocol as configs/default.yaml; fewer authors per topic so
+# the graph stays inside a 4 GB CPU box while query count still supports CIs.
+protocol_version: "0.1.0"
+seed: 13
+
+paths:
+  data: data/scale
+  cache: cache/scale
+  results: results/scale
+
+data:
+  bin_days: 3
+  lookback_days: 14
+
+changepoint:
+  min_delta: 0.35
+  min_bin_obs: 4
+  penalty: 2.0
+
+graph:
+  chain_gap_days: 10.0
+  max_bfs_depth: 3
+
+method:
+  top_k: 10
+  weights:
+    temporal: 1.0
+    graph: 0.8
+    shift: 0.6
+    lexical: 0.3
+  temporal:
+    tau_days: 5.0
+
+eval:
+  k_values: [1, 5, 10]
+  tolerance_days: 7.0
+  bootstrap: 1000
+
+synthesis:
+  n_objects: 200
+  n_subjects: 4
+  n_actors_per_object: 12
+  n_events_per_object: 20
+  n_days: 180
+  origin: "2026-01-01T00:00:00Z"
+  posts_per_actor_per_week: 2.0
+  noise: 0.35
+  reversal_prob: 0.75
+  trigger_impact: 1.1
+  ingest_lag_mean_days: 1.0
+  ingest_lag_max_days: 6.0
+  lexical_confounder: true
+  temporal_confounder: true

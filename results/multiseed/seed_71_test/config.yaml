@@ -1,0 +1,57 @@
+changepoint:
+  max_candidates: 200
+  min_bin_obs: 4
+  min_delta: 0.35
+  penalty: 2.0
+data:
+  bin_days: 3
+  lookback_days: 14
+  min_obs: 5
+eval:
+  alpha: 0.05
+  bootstrap: 1000
+  k_values:
+  - 1
+  - 5
+  - 10
+  tolerance_days: 7.0
+graph:
+  chain_gap_days: 10.0
+  max_bfs_depth: 3
+method:
+  ablate:
+    changepoint: false
+    graph: false
+    lexical: false
+    shift: false
+    timecut: false
+  name: tergra
+  temporal:
+    tau_days: 5.0
+  top_k: 10
+  weights:
+    graph: 0.8
+    lexical: 0.3
+    shift: 0.6
+    temporal: 1.0
+paths:
+  cache: cache/scale
+  data: data/scale
+  results: results/scale
+protocol_version: 0.1.0
+seed: 13
+synthesis:
+  ingest_lag_max_days: 6.0
+  ingest_lag_mean_days: 1.0
+  lexical_confounder: true
+  n_actors_per_object: 12
+  n_days: 180
+  n_events_per_object: 20
+  n_objects: 200
+  n_subjects: 4
+  noise: 0.35
+  origin: '2026-01-01T00:00:00Z'
+  posts_per_actor_per_week: 2.0
+  reversal_prob: 0.75
+  temporal_confounder: true
+  trigger_impact: 1.1

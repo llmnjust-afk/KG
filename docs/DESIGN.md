@@ -19,7 +19,7 @@ Out of scope *for this round*, and marked as such wherever it surfaces:
 |---|---|---|
 | Online / streaming detection and latency | needs a different evaluation protocol (early detection curves) | `TASK_DEFINITION` §2 |
 | Causal / counterfactual attribution | needs interventions or a causal graph; not available | `TASK_DEFINITION` §1 |
-| Real-corpus experiments | no redistributable corpus bundled | `EXPERIMENTS` §5 |
+| Real-corpus experiments | no redistributable corpus bundled | `EXPERIMENTS` §7 |
 | Neural encoders, LLM baselines | would require downloads/GPU/paid API | `BASELINES` §4 |
 | Learned scoring weights | would need a training set large enough to justify it | this doc §4.5 |
 
@@ -80,14 +80,16 @@ not because it was handed a worse search space.
 
 ### 4.1 No graph database
 
-76k nodes / 195k undirected edges fit comfortably in a Python dict-of-dicts
-(~200 MB peak in the 48-query run). A Neo4j/NetworkX-only pipeline would add an
-install step, a serialisation format and a query language, for no measurable gain
-at this scale. `graph/builder.py` keeps a clean `neighbors()` API so swapping in a
-real store later is localised.
+76k nodes / 195k undirected edges (48-query corpus) or 131k nodes / 338k undirected
+edges (200-query corpus) fit in a Python dict-of-dicts at 0.2 GB / 0.86 GB peak RSS
+respectively — measured on a 4 GB CPU box, so the scaled corpus is the practical
+ceiling for this representation. A Neo4j/NetworkX-only pipeline would add an install
+step, a serialisation format and a query language, for no measurable gain at this
+scale. `graph/builder.py` keeps a clean `neighbors()` API so swapping in a real
+store later is localised.
 
-*Cost:* traversal is Python-level; the full 11-method run takes ~35 s at 48 queries.
-Acceptable for a research loop, not for production.
+*Cost:* traversal is Python-level; the full 11-method run takes ~35 s at 48 queries
+and ~3.5 min at 200 queries. Acceptable for a research loop, not for production.
 
 ### 4.2 Three timestamps, and only one of them gates retrieval
 
@@ -130,7 +132,10 @@ and are reported as "the proposed configuration". A validation-only grid search
 exists (`kgor tune`) precisely so the difference can be inspected — and it is
 instructive: the val-selected configuration transfers **worse** to the test scene
 than the a-priori defaults (MRR 0.50 vs 0.86, `EXPERIMENTS` §4.3). That is reported,
-not hidden, and is the main argument for scaling the corpus before tuning anything.
+not hidden, and was the argument for scaling the corpus before tuning anything. The
+corpus has since been scaled to 200 queries x 5 seeds (`EXPERIMENTS` §5) but the
+tuning sweep has deliberately *not* been re-run there: with a table of paired CIs in
+hand, re-tuning only the a-priori defaults is the cheaper and more honest comparison.
 
 ### 4.6 Determinism over convenience
 
@@ -187,14 +192,22 @@ before the artefact is archived.
 1. **Synthetic evidence is generator-defined.** Reference evidence equals "events
    whose latent influence at the reversal is ≥ 0.25", which is the causal structure
    of the simulator. Real evidence requires human judgement.
-2. **`shift` is a no-op** on this corpus (ablation identical to full). It is retained
-   for design completeness but must not be presented as a contribution.
+2. **Two of the four scored components carry no measurable signal.** `shift` is a
+   no-op in every seed (+0.008 MRR, CI spanning zero) and `temporal` is neutral to
+   slightly negative once the graph term is present (−0.006 MRR, and `tergra_no_temporal`
+   has higher R@5). Both are implemented, both are ablated, neither may be presented as
+   a contribution. Only `graph` (+0.543 MRR, 5/5 seeds) and changepoint conditioning
+   (+0.195 MRR, 5/5 seeds) survive the multi-seed test.
+   Consequence for framing: the graph changes *which events are ranked*, never *whether
+   a reversal is detected* — macro-F1 is identical across TERGRA variants by
+   construction because they share the changepoint head.
 3. **The temporal kernel is fragile.** A narrow kernel around `τ` boosts temporally
    adjacent but inert events; this is measurable in `tergra_no_temporal` vs full.
 4. **Localisation is coarse** by construction (`bin_days = 3`); sub-day claims are
    not supported.
-5. **Test scene is 9 queries.** CIs in `metrics.json` are wide; do not quote a
-   single-scene delta as a finding.
+5. **Small held-out scenes.** The 48-query corpus has a 9-query test scene; the scaled
+   sweeps use 40 per seed. Per-seed CIs in `metrics.json` stay wide, which is why §5
+   reports paired differences across seeds instead of single-scene deltas.
 6. **No wall-clock or token-cost accounting yet.** The efficiency claim that
    motivated the low-compute design is not yet demonstrated; `predictions.jsonl`
    carries the per-query diagnostics needed to add it.

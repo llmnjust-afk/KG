@@ -46,8 +46,13 @@ schema with TERGRA. They differ only in the scoring function.
 | `changepoint_only` | `exp(-|t_e − τ|/τ_s)` only | TERGRA's detector | the changepoint head with no graph, shift or text |
 
 `graph_community` is the most informative control: it has the graph but throws away
-time. Its MRR (0.340) versus TERGRA's (0.923) is the cleanest evidence that the gain
-is not "having a graph" but "using a graph conditioned on when the stance moved".
+time. Across five seeds it reaches MRR 0.34 ± 0.01 against TERGRA's 0.88 ± 0.04, and the
+paired difference is +0.533 [+0.493, +0.573] with TERGRA ahead on 5/5 seeds. The reason
+is visible in the same table: `graph_community` attains **R@10 = 1.00 ± 0.00** — it
+retrieves every reference event inside the top ten — but R@1 = 0.05. Having a graph
+therefore does find the right neighbourhood; only change-relative scoring orders it
+first. That is the cleanest available evidence that the gain is "using a graph
+conditioned on when the stance moved", not "having a graph". (`EXPERIMENTS` §5.2-5.3.)
 
 ### How the retrieval baselines obtain a reversal label
 

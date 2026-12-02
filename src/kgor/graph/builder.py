@@ -23,7 +23,7 @@ from typing import cast
 
 from ..schema import Corpus, Entity, Event, Observation, Query, parse_time
 
-GRAPH_VERSION = 3
+GRAPH_VERSION = 4
 
 NODE_EVENT = "event"
 NODE_ENTITY = "entity"
@@ -36,6 +36,7 @@ EDGE_AUTHORED_BY = "AUTHORED_BY"
 EDGE_ABOUT = "ABOUT"
 EDGE_PRECEDES = "PRECEDES"
 EDGE_SHARES_ACTOR = "SHARES_ACTOR"
+EDGE_CITES = "CITES"
 
 
 @dataclass
@@ -212,6 +213,8 @@ def build_graph(
         for oid in ev.object_ids:
             graph.add_edge(ev.event_id, oid, EDGE_OBJECT, 1.0)
             graph.object_to_events.setdefault(oid, []).append(ev.event_id)
+        for cited in ev.citations:
+            graph.add_edge(ev.event_id, cited, EDGE_CITES, 1.0)
 
     for obs in corpus.observations:
         graph.add_node(Node(obs.obs_id, NODE_OBSERVATION, obs.available_at, obs))

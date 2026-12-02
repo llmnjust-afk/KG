@@ -42,3 +42,7 @@ results/**/predictions.jsonl
 # Multi-seed sweep corpora (regenerate with scripts/multiseed.sh)
 data/multiseed/
 data/scale/
+
+# Real corpora (downloaded, not redistributed)
+data/afd/
+raw/

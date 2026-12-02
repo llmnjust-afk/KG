@@ -26,13 +26,14 @@ Metric names, output fields and the CLI epilogue all say *relevance*, never
 |---|---|
 | Core implementation | **complete** — schema, TEKG, leakage control, 5 baselines, TERGRA, 6 ablations, evaluator, per-query cost measurement, CLI |
 | Minimal end-to-end flow | **verified** — `kgor verify`, 33 tests, full run on CPU |
-| Real-data experiment | **not done** — no redistributable real corpus is bundled; adapters are defined but untested |
+| Real-data experiment | **partial** — Wikipedia AfD adapter shipped and run (400 discussions); reversal head collapses there, attribution not evaluable (no evidence labels). `EXPERIMENTS §9` |
 | Multi-seed experiment | **done** — 200 queries x 5 seeds x 12 methods, paired 95% CIs, per-seed leakage audits |
 | Cost measurement | **done** — latency, candidates, text read/returned, peak RSS recorded per method by `kgor run` |
 | Research effect validated | **no** — every number below comes from a *synthetic* corpus with a known latent process |
 
 48-query pipeline runs in ~3 minutes on a laptop CPU; the 5-seed 200-query sweep in
-~25 minutes. No GPU, no network, no API calls.
+~25 minutes. No GPU, no network, no API calls. The real-corpus adapter is the one
+exception: it downloads a public Wikipedia corpus once, then runs offline.
 
 ---
 

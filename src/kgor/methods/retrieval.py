@@ -104,11 +104,13 @@ class LSADenseRetriever(Attributor):
     def predict(self, corpus: Corpus, query: Query) -> Prediction:
         if self.vectorizer is None or self.svd is None or self.embeddings is None:
             raise RuntimeError("LSADenseRetriever.fit must be called before predict")
-        candidates = self.candidates(query)
+        index = {eid: idx for idx, eid in enumerate(self.event_ids)}
+        # A method can only score events it indexed during fit; anything outside
+        # the fit vocabulary is invisible to it rather than a crash.
+        candidates = [ev for ev in self.candidates(query) if ev.event_id in index]
         observations = self.observations(corpus, query)
         if not candidates:
             return self.finalize(query, "none", None, 0.0, [], {"n_candidates": 0})
-        index = {eid: idx for idx, eid in enumerate(self.event_ids)}
         q = self.svd.transform(self.vectorizer.transform([query.text]))
         q = q / np.clip(np.linalg.norm(q), 1e-9, None)
         raw = np.array(

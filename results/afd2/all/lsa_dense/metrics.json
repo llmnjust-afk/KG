@@ -1,0 +1,42 @@
+{
+  "accuracy": 0.5525,
+  "f1_neg_to_pos": 0.5106382978723405,
+  "f1_none": 0.5879629629629629,
+  "f1_pos_to_neg": 0.510948905109489,
+  "localisation_mae_days": 2.1376388888888886,
+  "localisation_median_days": 1.867361111111111,
+  "localisation_within_tolerance": 0.9894736842105263,
+  "macro_f1": 0.5365167219815975,
+  "mrr": NaN,
+  "n": 400.0,
+  "n_attribution_queries": 0.0,
+  "n_eval_queries": 400.0,
+  "n_localised": 95.0,
+  "ndcg@10": NaN,
+  "recall5_ci_hi": NaN,
+  "recall5_ci_lo": NaN,
+  "relevance_recall@1": NaN,
+  "relevance_recall@10": NaN,
+  "relevance_recall@5": NaN,
+  "reversal_confusion": {
+    "neg_to_pos": {
+      "neg_to_pos": 24,
+      "none": 34,
+      "pos_to_neg": 1
+    },
+    "none": {
+      "neg_to_pos": 11,
+      "none": 127,
+      "pos_to_neg": 12
+    },
+    "pos_to_neg": {
+      "neg_to_pos": 0,
+      "none": 121,
+      "pos_to_neg": 70
+    }
+  },
+  "support_neg_to_pos": 59.0,
+  "support_none": 150.0,
+  "support_pos_to_neg": 191.0,
+  "tolerance_days": 7.0
+}

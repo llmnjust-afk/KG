@@ -160,5 +160,6 @@ def gold_visibility_report(graph: TemporalEventGraph, corpus: Corpus) -> Dict[st
     return {
         "evidence_total": float(total),
         "evidence_visible": float(visible),
-        "visible_fraction": float(visible / total) if total else float("nan"),
+        "visible_fraction": float(visible / total) if total else None,
+        "queries_with_evidence": float(len(per_query)),
     }

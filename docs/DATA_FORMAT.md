@@ -181,3 +181,35 @@ Reference evidence is *not* "the trigger". It is every event whose latent influe
 at the reversal moment exceeds 0.25, capped at 3, restricted to the candidate scope.
 That is what makes the ranking target non-trivial and what the `graph` and `shift`
 components are trying to recover.
+
+### 7.1 Implemented adapter: Wikipedia Articles for Deletion
+
+The first real adapter is shipped and was run (`kgor import-afd`,
+`src/kgor/data/afd.py`). Source: ConvoKit `wiki-articles-for-deletion-corpus`,
+CC BY-SA 4.0 (Wikipedia revision history), unpacked to a local directory.
+
+| kgor field | source | assumption |
+|---|---|---|
+| object | `afd:<conversation_id>` | the deletion discussion is the object of the community's stance |
+| subject | `community` (single entity) | the stance series is an aggregate over voters, not one person |
+| event | every utterance (nomination, vote, comment), text capped at 2,000 chars | revisions are visible immediately, so `available_at = published_at = timestamp` |
+| `event.citations` | `meta.citations` filtered to ids inside the conversation | citation targets outside the thread (policy pages) are dropped |
+| observation | one per vote: `delete = +1`, `keep = -1`, `other`/missing = `0` | votes are the only explicit stance signal; comments are events, not observations |
+| gold label | rule: sign of the vote balance in the first 30 % vs the last 30 % | **not** human annotation |
+| gold time | first vote after which the remaining balance keeps the final sign | **not** human annotation; independent of the BIC detector |
+| gold evidence | none | the corpus does not say *which* argument convinced *which* voter |
+
+Because `gold.evidence_event_ids` is empty everywhere, `evidence_metrics` returns
+`NaN` and attribution is simply **not evaluated** on this corpus — it is not scored
+as zero. `gold_visibility_report` reports `visible_fraction: null` for the same
+reason.
+
+Filters: `--min-votes 10` (fewer cannot support a 4-observation bin), span ≤ 365
+days (a handful of discussions contain a timestamp from a mis-signed comment,
+spans up to 48 years), and a capped number of no-flip discussions
+(`keep_negatives`, default 150) so that abstention is scored instead of being free.
+
+Known gap this exposed: the graph builder previously had no citation edges, so a
+single-discussion corpus collapsed the graph term (every event shares one object).
+`Event.citations` and the `CITES` edge type were added for this adapter
+(`GRAPH_VERSION = 4`).

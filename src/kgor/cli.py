@@ -71,6 +71,19 @@ def cmd_generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_import_afd(args: argparse.Namespace) -> int:
+    from .data.afd import convert
+
+    manifest = convert(
+        Path(args.src),
+        Path(args.out),
+        min_votes=args.min_votes,
+        max_discussions=args.max_discussions,
+    )
+    print(json.dumps(manifest, indent=2, sort_keys=True))
+    return 0
+
+
 def cmd_build_graph(args: argparse.Namespace) -> int:
     cfg = _config(args)
     data_dir, graph_path, _ = _paths(cfg, args)
@@ -234,6 +247,14 @@ def build_parser() -> argparse.ArgumentParser:
     common(p_gen)
     p_gen.add_argument("--out", default=None)
     p_gen.set_defaults(func=cmd_generate)
+
+    p_afd = sub.add_parser(
+        "import-afd", help="convert the Wikipedia Articles-for-Deletion corpus")
+    p_afd.add_argument("--src", required=True, help="unpacked convokit corpus directory")
+    p_afd.add_argument("--out", required=True)
+    p_afd.add_argument("--min-votes", type=int, default=10)
+    p_afd.add_argument("--max-discussions", type=int, default=None)
+    p_afd.set_defaults(func=cmd_import_afd)
 
     p_graph = sub.add_parser("build-graph", help="build and cache the temporal event graph")
     common(p_graph)

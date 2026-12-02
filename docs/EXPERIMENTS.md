@@ -383,7 +383,8 @@ python3 scripts/aggregate_multiseed.py
 
 | Not done | Reason | What it blocks |
 |---|---|---|
-| Any real corpus run | no redistributable corpus bundled; adapters specified but untested | every external-validity claim |
+| A *second* real corpus, and any human annotation | time/licence/annotator budget | external validity beyond Wikipedia AfD; §9 is a single-genre run |
+| Human-verified reversal times | the §9 labels come from a rule, not annotators | claims about localisation accuracy levels |
 | Neural dense retriever | model weights not bundled; offline environment | a fair "dense" comparison |
 | LinearRAG / AGRAG / LLM-Reader baselines | need LLM calls or GPU; input contract differs | any SOTA claim |
 | Human-verified label subset + κ | costs 2–3 person-days of annotation | claims that reference labels are *correct* |
@@ -409,3 +410,69 @@ measured cost table (§5.6) and the leave-pair-out ablation (§5.4).
    unfair comparison, as §5.4 shows.
 5. **Only after 1-4**: add LinearRAG and one KG-RAG baseline, and write the comparison
    section.
+## 9. Real corpus: Wikipedia Articles for Deletion (partial)
+
+First real-data run. 400 discussions (11,203 events, 5,520 votes), 250 with a
+majority flip and 150 without, built with `kgor import-afd` (mapping in
+`docs/DATA_FORMAT.md` §7.1). Leakage audit: 0 candidate-scope violations, 0
+future-edge violations over 175k+ candidates.
+
+```bash
+kgor import-afd --src <unpacked corpus> --out data/afd --max-discussions 400
+kgor audit   --config configs/default.yaml --data data/afd --graph cache/afd/graph.pkl
+kgor run     --config configs/default.yaml --data data/afd --graph cache/afd/graph.pkl \
+             --methods all --scene all --run-name afd2
+```
+
+| method | macro-F1 | acc | loc-MAE (d) | localised |
+|---|---|---|---|---|
+| bm25 | **0.549** | 0.557 | 2.48 | 92 / 250 |
+| lsa_dense | 0.537 | 0.552 | 2.14 | 95 / 250 |
+| graph_community | 0.443 | 0.527 | 2.40 | 66 / 250 |
+| tergra | 0.259 | 0.403 | 4.64 | 14 / 250 |
+| recent | 0.178 | 0.365 | -- | 0 / 250 |
+
+### 9.1 The reversal head — not the graph — is the transfer bottleneck
+
+Every TERGRA variant produces *identical* numbers (0.259 / 4.64 / 14). The graph,
+the change prior and the lexical term are irrelevant here because the detector
+abstains on 94 % of the positives: with ~14 votes spread over ~3 weeks and 3-day
+bins requiring 4 observations, most bins are empty and `detect_changepoint`
+returns `None`, so the method emits "none" and never localises.
+
+Sensitivity check (tergra only, `--set changepoint.min_bin_obs=1`):
+
+| bin width | macro-F1 | loc-MAE |
+|---|---|---|
+| 3 d (default) | 0.259 | 4.64 |
+| 7 d | 0.196 | 17.43 |
+| 14 d | 0.182 | -- (abstains on everything) |
+
+Widening the bins does not rescue it: the stance series is discrete (±1 per vote),
+so a bin mean over 1-3 votes is dominated by turnout, not by opinion. The BIC
+detector was calibrated on dense series (dozens of observations per bin) and does
+not transfer to sparse vote counts. A count-aware detector (CUSUM on the vote
+balance, or a Bayesian online changepoint model on Bernoulli draws) is the
+concrete fix; this is why the next-steps list puts the real corpus before any
+further scoring work.
+
+### 9.2 Baselines win, but the comparison is weak
+
+`bm25` and `lsa_dense` emit a reversal for practically every query and still score
+0.55, because 62.5 % of the queries are positives by construction. Their
+localisation (~2.1-2.5 d) is measured only on the queries they localise. This is a
+genuine weakness of the run, not of the baselines: with a 62.5/37.5 split, "always
+predict a flip" already scores 0.38 macro-F1. Read §9.1 as a statement about the
+detector, and treat the rankings in §9.2 as provisional.
+
+### 9.3 What cannot be claimed from this corpus
+
+* **Attribution is not evaluated.** No reference evidence exists; R@k, MRR and
+  nDCG are `NaN` by design (the evaluator skips queries with empty gold evidence).
+* **The labels are rule-derived** from the same vote series the detector sees
+  (early-30 % vs late-30 %, not human judgement), so these are weak-label numbers.
+* **`available_at` is assumed** equal to the revision timestamp; the corpus cannot
+  test ingestion latency.
+* **One corpus, one community, one genre** (English Wikipedia deletion debates).
+  Nothing here transfers automatically to social-media opinion dynamics.
+

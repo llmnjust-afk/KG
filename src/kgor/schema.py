@@ -28,6 +28,8 @@ def parse_time(value: Any) -> datetime:
     elif isinstance(value, str):
         text = value.strip().replace("Z", "+00:00")
         dt = datetime.fromisoformat(text)
+    elif isinstance(value, (int, float)):
+        dt = datetime.fromtimestamp(float(value), tz=timezone.utc)
     else:
         raise TypeError(f"cannot parse timestamp of type {type(value)!r}")
     if dt.tzinfo is None:
@@ -80,6 +82,9 @@ class Event:
     keywords: List[str] = field(default_factory=list)
     actor_ids: List[str] = field(default_factory=list)
     object_ids: List[str] = field(default_factory=list)
+    # Events this event cites (an argument replying to, or quoting, another).
+    # Empty for corpora that carry no citation structure.
+    citations: List[str] = field(default_factory=list)
 
     def validate(self) -> None:
         _require(bool(self.event_id), "event_id must be non-empty")
@@ -107,6 +112,7 @@ class Event:
             keywords=list(row.get("keywords", [])),
             actor_ids=list(row.get("actor_ids", [])),
             object_ids=list(row.get("object_ids", [])),
+            citations=list(row.get("citations", [])),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -120,6 +126,7 @@ class Event:
             "keywords": list(self.keywords),
             "actor_ids": list(self.actor_ids),
             "object_ids": list(self.object_ids),
+            "citations": list(self.citations),
         }
 
     @classmethod
@@ -299,6 +306,15 @@ class Corpus:
                 _require(
                     aid in entity_ids,
                     f"event {event.event_id}: dangling entity reference {aid}",
+                )
+            for cited in event.citations:
+                _require(
+                    cited in event_ids,
+                    f"event {event.event_id}: cites unknown event {cited}",
+                )
+                _require(
+                    cited != event.event_id,
+                    f"event {event.event_id}: cites itself",
                 )
         for obs in self.observations:
             obs.validate()

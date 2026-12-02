@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+import resource
+import time
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
@@ -41,6 +43,7 @@ class RunArtifacts:
     scene: str
     metrics: Dict[str, float]
     predictions_path: Path
+    cost: Dict[str, float] = field(default_factory=dict)
 
 
 def load_or_build_graph(
@@ -152,10 +155,13 @@ def run_method(
         query_ids = getattr(split, scene)
 
     predictions = {}
+    timings: List[float] = []
     for query in corpus.queries:
         if query.query_id not in query_ids:
             continue
+        started = time.perf_counter()
         predictions[query.query_id] = method.predict(corpus, query)
+        timings.append(time.perf_counter() - started)
 
     method_dir = out_dir / scene / method_name
     method_dir.mkdir(parents=True, exist_ok=True)
@@ -196,7 +202,59 @@ def run_method(
                 f"{pred.attribution[0].event_id if pred.attribution else ''},{rec:.4f}\n"
             )
 
-    return RunArtifacts(method_name, scene, metrics, method_dir / "predictions.jsonl")
+    cost = _measure_cost(method, corpus, graph, cfg, method_name, scene,
+                         query_ids, predictions, timings)
+    with open(method_dir / "cost.json", "w", encoding="utf-8") as handle:
+        json.dump(cost, handle, indent=2, sort_keys=True)
+
+    return RunArtifacts(method_name, scene, metrics, method_dir / "predictions.jsonl", cost)
+
+
+def _measure_cost(method, corpus, graph, cfg, method_name, scene, query_ids,
+                  predictions, timings) -> Dict[str, float]:
+    """Cost of answering one query, measured rather than assumed.
+
+    `read_tokens`/`read_bytes` are the text of the events a method scores (the
+    material a reader would have to consume); `returned_tokens` is the text of
+    the events it actually returns. No tokeniser or LLM is involved, so these
+    are *text* tokens, not API-billed tokens.
+    """
+    events_by_id = {ev.event_id: ev for ev in corpus.events}
+    read_tokens = read_bytes = returned_tokens = candidates = 0
+    for query in corpus.queries:
+        if query.query_id not in query_ids:
+            continue
+        pool = method.candidates(query)
+        candidates += len(pool)
+        read_tokens += sum(len(ev.text.split()) for ev in pool)
+        read_bytes += sum(len(ev.text.encode("utf-8")) for ev in pool)
+        for item in predictions[query.query_id].attribution[: method.top_k]:
+            ev = events_by_id.get(item.event_id)
+            if ev is not None:
+                returned_tokens += len(ev.text.split())
+
+    n = max(len(timings), 1)
+    t = np.array(timings, dtype=float) * 1000.0
+    graph_path = Path(str(cfg.get("paths.cache", "cache"))) / "graph.pkl"
+    graph_bytes = graph_path.stat().st_size if graph_path.exists() else 0
+    undirected = sum(len(v) for v in graph.adjacency.values()) / 2.0
+    return {
+        "method": method_name,
+        "scene": scene,
+        "queries": float(len(timings)),
+        "wall_seconds": float(t.sum() / 1000.0),
+        "ms_per_query_mean": float(t.mean()),
+        "ms_per_query_p50": float(np.percentile(t, 50)),
+        "ms_per_query_p95": float(np.percentile(t, 95)),
+        "candidates_per_query_mean": float(candidates / n),
+        "read_tokens_per_query_mean": float(read_tokens / n),
+        "read_bytes_per_query_mean": float(read_bytes / n),
+        "returned_tokens_per_query_mean": float(returned_tokens / n),
+        "peak_rss_mb": float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0),
+        "graph_nodes": float(len(graph.nodes)) if hasattr(graph, "nodes") else 0.0,
+        "graph_edges": float(undirected),
+        "graph_pickle_bytes": float(graph_bytes),
+    }
 
 
 def write_summary(run_dir: Path, artifacts: List[RunArtifacts], extra: Dict) -> Path:
@@ -204,6 +262,7 @@ def write_summary(run_dir: Path, artifacts: List[RunArtifacts], extra: Dict) -> 
     for art in artifacts:
         row = {"method": art.method, "scene": art.scene}
         row.update({k: v for k, v in art.metrics.items() if not isinstance(v, dict)})
+        row.update({f"cost.{k}": v for k, v in art.cost.items() if k not in ("method", "scene")})
         summary["runs"].append(row)
     run_dir.mkdir(parents=True, exist_ok=True)
     with open(run_dir / "summary.json", "w", encoding="utf-8") as handle:

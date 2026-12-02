@@ -12,7 +12,7 @@ from pathlib import Path
 from scipy import stats as sps
 
 METHODS = [
-    "tergra", "tergra_no_graph", "tergra_no_changepoint", "tergra_no_shift",
+    "tergra", "tergra_no_change_prior", "tergra_no_graph", "tergra_no_changepoint", "tergra_no_shift",
     "tergra_no_temporal", "tergra_no_lexical", "tergra_leaky",
     "graph_community", "lsa_dense", "bm25", "changepoint_only", "recent",
 ]

@@ -54,6 +54,17 @@ therefore does find the right neighbourhood; only change-relative scoring orders
 first. That is the cleanest available evidence that the gain is "using a graph
 conditioned on when the stance moved", not "having a graph". (`EXPERIMENTS` §5.2-5.3.)
 
+### What the baselines cost
+
+All five share the candidate pool, so they read the same 21,176 tokens of event text
+per query; only the scoring differs. Per query on the 200-query corpus: `recent` 37 ms,
+`graph_community` 39 ms, `lsa_dense` 43 ms, `bm25` 72 ms, `tergra` 107 ms
+(`results/multiseed/cost_all.md`). The proposed method is therefore ~2.4x the latency of
+the cheapest control and ~1.5x of `bm25`, on one CPU core with no model weights. A
+cost-matched comparison would have to give `recent` the same budget it does not use, so
+the fair statement is "same wall-clock order of magnitude, different quality", not
+"cheaper than everything".
+
 ### How the retrieval baselines obtain a reversal label
 
 A retrieval baseline has no change model. Rather than let it abstain (which would

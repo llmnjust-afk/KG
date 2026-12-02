@@ -1,0 +1,17 @@
+{
+  "candidates_per_query_mean": 1545.075,
+  "graph_edges": 333336.0,
+  "graph_nodes": 129331.0,
+  "graph_pickle_bytes": 53753057.0,
+  "method": "changepoint_only",
+  "ms_per_query_mean": 106.851704039982,
+  "ms_per_query_p50": 102.0644150003136,
+  "ms_per_query_p95": 114.7207073505342,
+  "peak_rss_mb": 762.71484375,
+  "queries": 200.0,
+  "read_bytes_per_query_mean": 139172.61,
+  "read_tokens_per_query_mean": 21162.315,
+  "returned_tokens_per_query_mean": 135.18,
+  "scene": "all",
+  "wall_seconds": 21.3703408079964
+}

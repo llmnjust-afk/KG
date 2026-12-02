@@ -7,7 +7,7 @@ from kgor.data.io import save_corpus
 from kgor.data.synth import build_corpus
 from kgor.graph.builder import build_graph
 from kgor.data.splits import temporal_split
-from kgor.run import evaluate_predictions
+from kgor.run import _measure_cost, evaluate_predictions
 from kgor.methods import build_method
 
 
@@ -89,3 +89,30 @@ def test_corpus_roundtrip(tmp_path, scene):
     again = load_corpus(tmp_path)
     assert len(again.events) == len(corpus.events)
     assert again.gold[corpus.queries[0].query_id].reversal_label == corpus.gold[corpus.queries[0].query_id].reversal_label
+
+
+def test_two_way_ablation_moves_ranking(scene):
+    """Removing temporal and shift together must be visible, even when each
+    leave-one-out ablation alone is within noise. This is the regression guard
+    for the misleading "component is dead" reading of one-way ablations."""
+    cfg, corpus, graph, _ = scene
+    full = _predict(cfg, corpus, graph, "tergra")
+    prior = _predict(cfg, corpus, graph, "tergra_no_change_prior")
+    assert any(
+        [i.event_id for i in full[qid].attribution]
+        != [i.event_id for i in prior[qid].attribution]
+        for qid in full
+    )
+
+
+def test_cost_measurement_is_recorded(scene):
+    cfg, corpus, graph, _ = scene
+    method = build_method("tergra", cfg, graph)
+    ids = [q.query_id for q in corpus.queries]
+    preds = {qid: method.predict(corpus, q) for q in corpus.queries for qid in [q.query_id]}
+    cost = _measure_cost(method, corpus, graph, cfg, "tergra", "all", ids, preds,
+                         [0.001] * len(ids))
+    assert cost["queries"] == len(ids)
+    assert cost["candidates_per_query_mean"] > 0
+    assert cost["read_tokens_per_query_mean"] >= cost["returned_tokens_per_query_mean"] > 0
+    assert all(v == v and v >= 0 for v in cost.values() if isinstance(v, float))

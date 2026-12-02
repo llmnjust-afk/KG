@@ -30,6 +30,10 @@ BASELINES: Dict[str, type] = {
 
 # name -> list of `method.ablate.*` flags to switch on
 ABLATIONS: Dict[str, List[str]] = {
+    # Two-way ablation. Each of `temporal` and `shift` is individually
+    # dispensable, but removing both collapses MRR (0.90 -> 0.64 on seed 13),
+    # so leave-one-out alone would have wrongly certified them as dead.
+    "tergra_no_change_prior": ["temporal", "shift"],
     "tergra_no_graph": ["graph"],
     "tergra_no_shift": ["shift"],
     "tergra_no_lexical": ["lexical"],

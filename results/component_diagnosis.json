@@ -1,0 +1,43 @@
+{
+  "n_queries": 80,
+  "weights": {
+    "temporal": 1.0,
+    "graph": 0.8,
+    "shift": 0.6,
+    "lexical": 0.3
+  },
+  "components": {
+    "temporal": {
+      "mean_std": 0.23131417383641278,
+      "mean_zero_frac": 0.0,
+      "mean_share_of_spread": 0.8421623943233151,
+      "mean_rho_with_total": 0.8510001061009153,
+      "queries_where_drop_changes_top1": 27,
+      "mean_rank_moves_if_dropped": 1534.1875
+    },
+    "graph": {
+      "mean_std": 0.04978605004708937,
+      "mean_zero_frac": 0.9950042517877564,
+      "mean_share_of_spread": 0.14541766935850617,
+      "mean_rho_with_total": 0.108637749029457,
+      "queries_where_drop_changes_top1": 55,
+      "mean_rank_moves_if_dropped": 438.3625
+    },
+    "shift": {
+      "mean_std": 0.08533430688151733,
+      "mean_zero_frac": 0.27081433347522993,
+      "mean_share_of_spread": 0.18373874608031573,
+      "mean_rho_with_total": 0.6563414748624425,
+      "queries_where_drop_changes_top1": 7,
+      "mean_rank_moves_if_dropped": 1286.7
+    },
+    "lexical": {
+      "mean_std": 0.19434067952401524,
+      "mean_zero_frac": 0.7490251562101894,
+      "mean_share_of_spread": 0.2196721698223027,
+      "mean_rho_with_total": 0.3527085324893046,
+      "queries_where_drop_changes_top1": 16,
+      "mean_rank_moves_if_dropped": 1533.5125
+    }
+  }
+}

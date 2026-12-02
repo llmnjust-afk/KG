@@ -1,0 +1,269 @@
+{
+ "meta": "seeds=5  graph_nodes=130950  graph_edges=338435  graph_pickle_MB=54  peak_rss_MB=770",
+ "methods": {
+  "tergra": {
+   "ms_per_query_mean": {
+    "mean": 107.18306524001582,
+    "sd": 6.627810507043133
+   },
+   "ms_per_query_p95": {
+    "mean": 121.46998281013109,
+    "sd": 7.5812801872128555
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 140.32100000000003,
+    "sd": 1.8506633945696345
+   }
+  },
+  "bm25": {
+   "ms_per_query_mean": {
+    "mean": 72.34864175697476,
+    "sd": 2.90419197531045
+   },
+   "ms_per_query_p95": {
+    "mean": 78.43945376954252,
+    "sd": 4.008312728704236
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 150.871,
+    "sd": 1.0350809147114988
+   }
+  },
+  "changepoint_only": {
+   "ms_per_query_mean": {
+    "mean": 113.12683259599999,
+    "sd": 9.185303259849045
+   },
+   "ms_per_query_p95": {
+    "mean": 124.18981387990243,
+    "sd": 12.412679491902338
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 136.839,
+    "sd": 2.9309584609816572
+   }
+  },
+  "graph_community": {
+   "ms_per_query_mean": {
+    "mean": 38.733907043003455,
+    "sd": 3.3969703242731817
+   },
+   "ms_per_query_p95": {
+    "mean": 44.04648507013916,
+    "sd": 4.644012390519937
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 137.18900000000002,
+    "sd": 1.0116780614404985
+   }
+  },
+  "lsa_dense": {
+   "ms_per_query_mean": {
+    "mean": 43.49760209404121,
+    "sd": 3.8670275411615287
+   },
+   "ms_per_query_p95": {
+    "mean": 47.56688426977233,
+    "sd": 4.770141795586635
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 157.88400000000001,
+    "sd": 0.631806932535564
+   }
+  },
+  "recent": {
+   "ms_per_query_mean": {
+    "mean": 37.333726701026535,
+    "sd": 5.415449933515406
+   },
+   "ms_per_query_p95": {
+    "mean": 41.35358796024774,
+    "sd": 2.2844653454616193
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 135.41400000000002,
+    "sd": 1.3056961744601998
+   }
+  },
+  "tergra_no_change_prior": {
+   "ms_per_query_mean": {
+    "mean": 115.51526908498909,
+    "sd": 8.217631112584556
+   },
+   "ms_per_query_p95": {
+    "mean": 127.58966102044724,
+    "sd": 12.829750737989778
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 148.42700000000002,
+    "sd": 1.1790388034326895
+   }
+  },
+  "tergra_no_changepoint": {
+   "ms_per_query_mean": {
+    "mean": 110.13911887004633,
+    "sd": 8.787257669356741
+   },
+   "ms_per_query_p95": {
+    "mean": 122.78899450020617,
+    "sd": 11.973189776078803
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 136.065,
+    "sd": 1.5886000125896942
+   }
+  },
+  "tergra_no_graph": {
+   "ms_per_query_mean": {
+    "mean": 120.15934292697602,
+    "sd": 11.858114480540154
+   },
+   "ms_per_query_p95": {
+    "mean": 135.09141767024627,
+    "sd": 17.630230094323743
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 140.983,
+    "sd": 1.8381804862417666
+   }
+  },
+  "tergra_no_lexical": {
+   "ms_per_query_mean": {
+    "mean": 111.32995065105843,
+    "sd": 7.2072610006867235
+   },
+   "ms_per_query_p95": {
+    "mean": 126.6564544800076,
+    "sd": 9.653739964693822
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 136.942,
+    "sd": 1.4304483562855361
+   }
+  },
+  "tergra_no_shift": {
+   "ms_per_query_mean": {
+    "mean": 116.81610386202374,
+    "sd": 9.765596669011346
+   },
+   "ms_per_query_p95": {
+    "mean": 130.8567360406414,
+    "sd": 18.3065898206196
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 139.63,
+    "sd": 1.884154319582133
+   }
+  },
+  "tergra_no_temporal": {
+   "ms_per_query_mean": {
+    "mean": 108.78865133694762,
+    "sd": 7.115424423804963
+   },
+   "ms_per_query_p95": {
+    "mean": 124.533133490404,
+    "sd": 11.663712391655197
+   },
+   "candidates_per_query_mean": {
+    "mean": 1540.806,
+    "sd": 15.385519734477615
+   },
+   "read_tokens_per_query_mean": {
+    "mean": 21176.432,
+    "sd": 259.00257553256074
+   },
+   "returned_tokens_per_query_mean": {
+    "mean": 144.803,
+    "sd": 0.5955837472597795
+   }
+  }
+ }
+}

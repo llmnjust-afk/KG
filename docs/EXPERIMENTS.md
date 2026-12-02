@@ -456,14 +456,27 @@ balance, or a Bayesian online changepoint model on Bernoulli draws) is the
 concrete fix; this is why the next-steps list puts the real corpus before any
 further scoring work.
 
-### 9.2 Baselines win, but the comparison is weak
+### 9.2 The baselines are genuinely doing something
 
-`bm25` and `lsa_dense` emit a reversal for practically every query and still score
-0.55, because 62.5 % of the queries are positives by construction. Their
-localisation (~2.1-2.5 d) is measured only on the queries they localise. This is a
-genuine weakness of the run, not of the baselines: with a 62.5/37.5 split, "always
-predict a flip" already scores 0.38 macro-F1. Read §9.1 as a statement about the
-detector, and treat the rankings in §9.2 as provisional.
+Corrected after reading the confusion matrices (an earlier draft of this section
+claimed the baselines simply predicted a reversal every time; they do not):
+
+| method | true none → predicted none | true flip → predicted flip | macro-F1 |
+|---|---|---|---|
+| bm25 | 133 / 150 | 90 / 250 | 0.549 |
+| lsa_dense | -- | -- | 0.537 |
+| tergra | 147 / 150 | **14 / 250** | 0.259 |
+
+Always predicting the largest class scores 0.215 macro-F1, so `bm25`'s 0.549 is
+well above the base rate: it abstains on most non-reversals *and* catches a third
+of the reversals. TERGRA abstains on 236 of 250 positives. The gap between them is
+therefore almost entirely an abstention/allocation effect produced by the binning
+constraint (§9.1), not a ranking effect — which is exactly why the detector, not
+the scorer, is the next thing to fix.
+
+The comparison is still provisional: the labels are rule-derived, and a rule that
+bm25's local stance-gap heuristic happens to satisfy is not evidence that bm25
+would do well under human labels.
 
 ### 9.3 What cannot be claimed from this corpus
 

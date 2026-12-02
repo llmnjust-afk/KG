@@ -18,8 +18,9 @@ Two things are deliberately separated everywhere in this repository:
 Metric names, output fields and the CLI epilogue all say *relevance*, never
 *effect*. See `docs/TASK_DEFINITION.md` §1 for why this matters and how it is enforced.
 
-**Resuming cold?** Read [`docs/HANDOFF.md`](docs/HANDOFF.md) first: state, findings that
-must not be lost, resume commands and the ordered next experiments.
+**Resuming cold?** Read [`docs/HANDOFF.md`](docs/HANDOFF.md) first (state, findings that must
+not be lost, resume commands), then [`docs/NEXT-STEPS.md`](docs/NEXT-STEPS.md) for the
+ordered plan with acceptance criteria.
 
 ---
 

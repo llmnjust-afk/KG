@@ -97,6 +97,9 @@ AfD 400 discussions ≈ 4.5 min; cost ≈ 107 ms/query for `tergra`.
 
 ## 6. Next three experiments, in order
 
+The full protocol, acceptance and kill criteria are in [`NEXT-STEPS.md`](NEXT-STEPS.md);
+the summary below is the index.
+
 1. **Count-aware changepoint.** Replace/augment BIC with CUSUM on the vote balance or a
    Bayesian online changepoint model on Bernoulli draws. Same corpus, same protocol;
    success = abstention rate falls and localisation MAE beats the 4.64 d baseline.

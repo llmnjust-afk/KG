@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying manuscript."
+title: "kgor: Temporal Event Knowledge Graphs for Opinion Reversal Attribution"
+version: 0.1.0
+date-released: "2026-12-02"
+license: MIT
+type: software
+abstract: >-
+  Reference implementation for changepoint-conditioned retrieval over a temporal
+  event knowledge graph, for the task of attributing opinion reversals to events.
+  Relevance-ranked attribution only; no causal claims are supported.
+keywords:
+  - opinion reversal
+  - stance dynamics
+  - temporal knowledge graph
+  - graph retrieval
+  - changepoint detection

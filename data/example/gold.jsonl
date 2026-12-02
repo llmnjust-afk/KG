@@ -1,0 +1,4 @@
+{"evidence_event_ids": [], "query_id": "q_00", "reversal_label": "none", "reversal_time": null}
+{"evidence_event_ids": ["ev_01_006"], "query_id": "q_01", "reversal_label": "pos_to_neg", "reversal_time": "2026-03-07T02:08:22Z"}
+{"evidence_event_ids": ["ev_02_003", "ev_02_007"], "query_id": "q_02", "reversal_label": "neg_to_pos", "reversal_time": "2026-02-18T06:31:32Z"}
+{"evidence_event_ids": [], "query_id": "q_03", "reversal_label": "none", "reversal_time": null}

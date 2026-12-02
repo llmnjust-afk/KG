@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local caches and large artefacts
+cache/
+data/synthetic_full/
+data/raw/
+*.log
+logs/
+*.tmp
+
+# Models / weights
+models/
+*.bin
+*.pt
+*.safetensors
+*.gguf
+
+# Credentials -- never commit
+PAT
+*.pat
+.env
+.env.*
+credentials*
+
+# Generated corpora (regenerate with `kgor generate`)
+data/synthetic/
+
+# Large per-query prediction dumps; summaries and per-query tables are kept
+results/**/predictions.jsonl

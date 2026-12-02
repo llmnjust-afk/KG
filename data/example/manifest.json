@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "entities": 39,
+    "events": 50,
+    "gold": 4,
+    "observations": 1015,
+    "queries": 4
+  },
+  "frozen": true,
+  "protocol": "kgor-jsonl-v1"
+}

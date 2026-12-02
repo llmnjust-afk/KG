@@ -1,0 +1,7 @@
+# Fast config for tests and the `verify` smoke path.
+seed: 7
+synthesis:
+  n_objects: 6
+  n_actors_per_object: 18
+  n_events_per_object: 14
+  n_days: 140

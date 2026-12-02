@@ -1,0 +1,12 @@
+# Small committed example corpus (~1 MB). Regenerate with:
+#   python -m kgor.cli generate --config configs/example.yaml --out data/example
+seed: 42
+paths:
+  data: data/example
+  cache: cache/example
+  results: results/example
+synthesis:
+  n_objects: 4
+  n_actors_per_object: 8
+  n_events_per_object: 10
+  n_days: 110

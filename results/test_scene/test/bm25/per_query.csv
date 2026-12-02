@@ -1,0 +1,10 @@
+query_id,gold_label,pred_label,gold_time,pred_time,top1_event,recall5
+q_23,pos_to_neg,pos_to_neg,2026-04-13T05:05:40Z,2026-04-13T05:13:32Z,ev_29_014,0.0000
+q_14,none,none,,,ev_14_006,nan
+q_16,pos_to_neg,none,2026-04-13T03:17:52Z,,ev_46_011,0.0000
+q_28,pos_to_neg,none,2026-04-08T08:45:25Z,,ev_28_010,0.0000
+q_39,neg_to_pos,neg_to_pos,2026-04-20T00:39:49Z,2026-04-18T23:57:37Z,ev_39_017,0.0000
+q_21,pos_to_neg,none,2026-04-12T14:29:26Z,,ev_21_015,1.0000
+q_29,none,none,,,ev_29_014,nan
+q_08,pos_to_neg,none,2026-04-15T21:24:11Z,,ev_02_012,0.0000
+q_30,pos_to_neg,pos_to_neg,2026-04-20T00:37:00Z,2026-04-19T08:30:14Z,ev_30_013,0.0000

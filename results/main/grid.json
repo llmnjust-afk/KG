@@ -1,0 +1,2256 @@
+{
+  "rows": [
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 1.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.75,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.7083333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=1.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 1.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.6875,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 1.0,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.6666666666666667,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.6607142857142857,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.6607142857142857,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.6607142857142857,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.65,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.65,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.8",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.8,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.625,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.625,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.625,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.625,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.625,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.625,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.625,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.5",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.5,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.4375,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.4375,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.4375,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.4375,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3958333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.75,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3958333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3958333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3833333333333333,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3833333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3833333333333333,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.625,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3541666666666667,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.375,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.3541666666666667,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.375,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.35416666666666663,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.875,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=15.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 15.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.25,
+      "overrides": [
+        "method.weights.temporal=1.0",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.12291666666666667,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.3"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.3,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.05,
+      "overrides": [
+        "method.weights.temporal=0.5",
+        "method.temporal.tau_days=30.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.125,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 30.0,
+        "temporal": 0.5
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.0",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.0,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.0,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    },
+    {
+      "loc_mae": 2.897202932098766,
+      "macro_f1": 0.7666666666666666,
+      "mrr": 0.0,
+      "overrides": [
+        "method.weights.temporal=0.0",
+        "method.temporal.tau_days=5.0",
+        "method.weights.graph=0.0",
+        "method.weights.shift=0.6",
+        "method.weights.lexical=0.0"
+      ],
+      "recall@5": 0.0,
+      "weights": {
+        "graph": 0.0,
+        "lexical": 0.0,
+        "shift": 0.6,
+        "tau_days": 5.0,
+        "temporal": 0.0
+      }
+    }
+  ],
+  "val_queries": [
+    "q_25",
+    "q_17",
+    "q_45",
+    "q_46",
+    "q_47",
+    "q_12",
+    "q_44",
+    "q_42",
+    "q_38",
+    "q_26"
+  ]
+}

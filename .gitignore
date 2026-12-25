@@ -6,6 +6,7 @@ __pycache__/
 build/
 dist/
 .venv/
+.venv-neural/
 venv/
 .pytest_cache/
 .mypy_cache/
@@ -27,6 +28,8 @@ models/
 *.gguf
 
 # Credentials -- never commit
+/link_key
+/link_key.*
 PAT
 *.pat
 .env
@@ -46,3 +49,7 @@ data/scale/
 # Real corpora (downloaded, not redistributed)
 data/afd/
 raw/
+
+# Manuscripts and unpublished AfD reports
+/paper/
+/results/afd*/

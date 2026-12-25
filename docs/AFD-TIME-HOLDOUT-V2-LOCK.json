@@ -1,0 +1,70 @@
+{
+  "edition": "time_holdout_v2",
+  "eligible": {
+    "proxy_delete_to_keep_0to2_comments": 618,
+    "proxy_delete_to_keep_3plus_comments": 2416,
+    "proxy_keep_to_delete_0to2_comments": 134,
+    "proxy_keep_to_delete_3plus_comments": 768,
+    "proxy_no_flip_0to2_comments": 4657,
+    "proxy_no_flip_3plus_comments": 8934,
+    "sparse_4_9_0to2_comments": 83119,
+    "sparse_4_9_3plus_comments": 45350
+  },
+  "excluded_count": 858,
+  "excluded_sha256": "b585b5577ad9d7c285bb83af693a038e827098adda0357cc0f81a056008056d8",
+  "input_sha256": {
+    "cache/afd_time_v2.AG53t3/pilot/manifest.json": "0f5708dd46143929a4f77c8257845a75155af92d6e0659bbe152c1e90e07490f",
+    "cache/afd_time_v3.PMNqch/pilot/manifest.json": "ec8d405296f3423912afa9f040e0a237236a89a121cda3d619d08ac20f64e095",
+    "data/afd/annotation_pilot_v1/coordinator_manifest.json": "f94350404f820353208464bb7180e58f570d60c5448854ccfc971fbd5c5f6051",
+    "data/afd/formal_test_v1/coordinator_manifest.json": "8680e62fc49bea1bba48055364228eedd7c43fd6f60447f1876aa232fd33aad9",
+    "data/afd/queries.jsonl": "8f6f2316eaf50afa98d8c7efdf650913b039cf4832283a61477115363140ffc7",
+    "data/afd/time_holdout_v1/coordinator/manifest.json": "03c600f9d3579761eb2af3cfd972648e817897d9823f5d44ed37bfdd3deb98f5",
+    "docs/AFD-TIME-DEV-PROTOCOL.md": "c2492d1d7c3ed8f9a9208b7cb02a84c832653dc9fc0106b4bf79dfb27085d9e7",
+    "docs/AFD-TIME-HOLDOUT-GUIDE.md": "58e81c07eef3eb89c7bc90bf03da5976f92076568868a5f50878990ac9461c3d",
+    "docs/AFD-TIME-HOLDOUT-V2.md": "12d27c7bf29c3612ff1b2b288b82ff92920ce5791b0173946044f37a69621dad",
+    "docs/AFD-TIME-V2-PROTOCOL.md": "7dba69bdd1f2e952f64cb9fb4dd9eb9d38e5dc4ccc5ec21411797fb5fc5e6c12",
+    "docs/AFD-TIME-V3-PROTOCOL.md": "3afc69d53cec658d8ad78546c7c04b6680b917997fd85b0bc903427ad0a5bcc5",
+    "raw/afd.zip": "7a87283e217ad4da6e69688a0205da517f0765f76a7fd402009016d2b3b35035",
+    "raw/wiki-articles-for-deletion-corpus/utterances.jsonl": "16c94f5003a09306aa7f37db27b1fdb5b2983e131a100818df6028e61b316636",
+    "scripts/afd_time_holdout_v2_metrics.py": "e853301d77acea8a058ef58781697e0ffc1070fd7f5497e156c1bdf911bdb985",
+    "scripts/build_afd_formal_annotation.py": "95de80637f82df08706f3106accb08b896ee8aae5f0f77b2c76560786dd65974",
+    "scripts/check_afd_time_holdout_v2.py": "e2301ad53efbef9a071c66dfe1667f82cf6a2d0fba5108be7b3ab01e75697291",
+    "scripts/compare_afd_detectors.py": "bad2949daa5a9f37ae0c243548c2545d3cf0e499ec636ab00d89f56054d6985f",
+    "scripts/eval_afd_annotation_pilot.py": "a681fa936673c0be6559f361d86d9d1dd1fd7743a84306c95f74f9ff328dab73",
+    "scripts/eval_afd_time_dev.py": "bcf0815bb6b83ec186a389fecd74183f42285f351b249183b70f6269e7fc6bbe",
+    "scripts/eval_afd_time_v2.py": "0bdab229a558bb81052ed800a885f82f62eb0d9c5c6aa7affd6fd0c1658ce721",
+    "scripts/eval_afd_time_v3.py": "60aacb8f063ccce9af52f6041b621cc62de73a138310d06dacf5e78b77eb9b24",
+    "scripts/freeze_afd_formal_labels.py": "74eb05416a830c2d1a43eff338376fc1646e870531addeff5c79373ff7c3620e",
+    "scripts/prepare_afd_time_holdout.py": "bb8dd97ca6cc5baee32788220ce62f17b2ff9c724c654b9e603672148450db91",
+    "scripts/prepare_afd_time_holdout_v2.py": "e0982f3df9fe9f93c70493d56aaf615496c144d3e6a250224e9b96e7b4892134",
+    "scripts/stress_afd_time_detector.py": "66361af218165de6927e4e76114162c9faae21fad73007dba0a5d071912f672b",
+    "src/kgor/afd_blocks.py": "c10cb3e213ad410fbf61b2fc86497a4ee3f025c29636c49a99871de54370ec04",
+    "src/kgor/afd_detection.py": "c468658f65be46352f82b5a41628a3892d00232908590d19cc4a4d6665a9798d",
+    "src/kgor/afd_explicit_stance.py": "656d98927e5c8a534de4e234a5b322ba821931e74d87e2b23cd1816b7f591a8e",
+    "src/kgor/afd_markov.py": "485473c0d24070fa05b8515ab160cb31d6d919c66140ebb29ae0b75390a5fab5",
+    "src/kgor/afd_permutation.py": "cd943419fed469376485d93bf46982ec8906dae613905bdabcca6fd3209203a6",
+    "src/kgor/afd_time_v2.py": "a6e1078652dd842ab51af5b284a5fac784520654207db5c415560f8390c750e6",
+    "src/kgor/afd_time_v3.py": "572919ae152e59cf3c2dbc84933e9c3fee7e7d5c4ffcd5ae563aade1f826a9e5",
+    "src/kgor/changepoint.py": "cceef1854aeaa39fe4319f6c2b5072e5660c4dc3ebb6180a4c2d70f172d994b0",
+    "src/kgor/data/afd.py": "2c39ac428157473276ff642aac56372cf841e21db9e17456d4b97a3e5ffd5672",
+    "src/kgor/eval/metrics.py": "335e633e0e76cb2be7a1bf3d940df2b78ab4b16c34885a028fb517be66fe659e",
+    "src/kgor/schema.py": "11aa3cd19dcd3ea7e64c500429d53340e2b6b2e0985f8dfa8f722daba28aaaf3"
+  },
+  "methods": [
+    "cusum_m2_sustained",
+    "robust_recovery",
+    "guarded_context",
+    "guarded_recovery"
+  ],
+  "n": 200,
+  "per_cell": 25,
+  "primary": [
+    "cusum_m2_sustained",
+    "robust_recovery"
+  ],
+  "secondary": [
+    "guarded_context",
+    "guarded_recovery"
+  ],
+  "seed": 20261216
+}

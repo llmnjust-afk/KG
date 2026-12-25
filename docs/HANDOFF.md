@@ -1,7 +1,8 @@
-# Handoff — state of the project at the last session
+# Handoff for the original benchmark
 
-Written for resuming cold. Everything below is in the repository; nothing lives on a
-compute machine. Bring-up is three commands (section 5).
+This snapshot covers the synthetic benchmark and the first Wikipedia pilot.
+For the subsequent AfD studies, see the [AfD guide](AFD.md). The original
+benchmark setup is in section 5.
 
 Last commit: see `git log -1`. Branch: `main`. Protocol version: `0.1.0`.
 

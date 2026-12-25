@@ -18,7 +18,12 @@ Two things are deliberately separated everywhere in this repository:
 Metric names, output fields and the CLI epilogue all say *relevance*, never
 *effect*. See `docs/TASK_DEFINITION.md` §1 for why this matters and how it is enforced.
 
-**Resuming cold?** Read [`docs/HANDOFF.md`](docs/HANDOFF.md) first (state, findings that must
+**Wikipedia Articles for Deletion (AfD).** Run `python3 scripts/afd_acl_display.py`
+for an offline example of how ordering changes which evidence appears in the
+first five positions. The [AfD guide](docs/AFD.md) covers the three studies,
+test commands, and inputs required for the historical analyses.
+
+**Original benchmark.** Read [`docs/HANDOFF.md`](docs/HANDOFF.md) first (state, findings that must
 not be lost, resume commands), then [`docs/NEXT-STEPS.md`](docs/NEXT-STEPS.md) for the
 ordered plan with acceptance criteria.
 
@@ -29,15 +34,17 @@ ordered plan with acceptance criteria.
 | Item | State |
 |---|---|
 | Core implementation | **complete** — schema, TEKG, leakage control, 5 baselines, TERGRA, 6 ablations, evaluator, per-query cost measurement, CLI |
-| Minimal end-to-end flow | **verified** — `kgor verify`, 33 tests, full run on CPU |
-| Real-data experiment | **partial** — Wikipedia AfD adapter shipped and run (400 discussions); reversal head collapses there, attribution not evaluable (no evidence labels). `EXPERIMENTS §9` |
+| Minimal end-to-end flow | **verified** — `kgor verify`, core tests, full run on CPU |
+| Initial real-data pilot | **partial** — Wikipedia AfD adapter shipped and run (400 discussions); reversal head collapses there, attribution not evaluable (no evidence labels). `EXPERIMENTS §9` |
+| AfD follow-up studies | Detection, retrieval, blinded review, paired coverage checks and synthetic tests are in [the AfD guide](docs/AFD.md). Individual judgments stay outside this repository. |
 | Multi-seed experiment | **done** — 200 queries x 5 seeds x 12 methods, paired 95% CIs, per-seed leakage audits |
 | Cost measurement | **done** — latency, candidates, text read/returned, peak RSS recorded per method by `kgor run` |
 | Research effect validated | **no** — every number below comes from a *synthetic* corpus with a known latent process |
 
 48-query pipeline runs in ~3 minutes on a laptop CPU; the 5-seed 200-query sweep in
 ~25 minutes. No GPU, no network, no API calls. The real-corpus adapter is the one
-exception: it downloads a public Wikipedia corpus once, then runs offline.
+exception for this benchmark. It downloads a public Wikipedia corpus once, then runs offline.
+The optional AfD neural comparisons also require separately obtained model weights.
 
 ---
 
@@ -195,6 +202,7 @@ is the low-compute argument.
 src/kgor/
   schema.py          dataclasses + validation (three timestamps, gold, corpus)
   changepoint.py     binned series + penalised binary segmentation (labels & head)
+  afd_*.py           vote scans, stance cues, exact tests and temporal variants
   config.py          defaults, YAML, `--set` overrides
   run.py             shared runner, metrics assembly, validation-only tuning
   cli.py             generate / build-graph / audit / tune / run / verify / info
@@ -212,7 +220,8 @@ src/kgor/
 configs/             default.yaml (48 q), scale.yaml (200 q x 5 seeds), tiny.yaml, example.yaml
 data/example/        ~250 KB committed sample corpus
 docs/                task definition, design, data format, baselines, experiments
-tests/               33 tests (metrics, changepoints, leakage, graph, ablation, cost)
+scripts/             benchmark runners, AfD experiments and aggregate checks
+tests/               core benchmark tests and offline AfD fixtures
 results/             summaries, audit, per-query tables, run logs
 ```
 

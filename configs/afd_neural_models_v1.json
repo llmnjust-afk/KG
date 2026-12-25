@@ -1,0 +1,24 @@
+{
+  "protocol": "afd_neural_baselines_v1",
+  "selection": "Fixed pretrained baselines for exploratory comparison; no training or parameter selection on formal labels.",
+  "models": {
+    "e5_base_v2": {
+      "repo_id": "intfloat/e5-base-v2",
+      "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "weights_sha256": "d0d559c47d5f71b1d280b13b62a2657f3e3bc70c0786f9ab91a36545e6a8f693",
+      "max_length": 512,
+      "query_prefix": "query: ",
+      "passage_prefix": "passage: ",
+      "pooling": "masked_mean_l2_normalized",
+      "score": "cosine"
+    },
+    "bge_reranker_v2_m3": {
+      "repo_id": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "weights_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "max_length": 512,
+      "score": "raw_logit",
+      "candidate_scope": "all_frozen_candidates_without_prefilter"
+    }
+  }
+}

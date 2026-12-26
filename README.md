@@ -20,8 +20,10 @@ Metric names, output fields and the CLI epilogue all say *relevance*, never
 
 **Wikipedia Articles for Deletion (AfD).** Run `python3 scripts/afd_acl_display.py`
 for an offline example of how ordering changes which evidence appears in the
-first five positions. The [AfD guide](docs/AFD.md) covers the three studies,
-test commands, and inputs required for the historical analyses.
+first five positions. Run `python3 scripts/afd_acl_posthoc.py` to see when
+changing just the fifth item helps one phase and hurts the other. The
+[AfD guide](docs/AFD.md) explains the three studies, vote constraints,
+assessor agreement, aggregate checks and required historical inputs.
 
 **Original benchmark.** Read [`docs/HANDOFF.md`](docs/HANDOFF.md) first (state, findings that must
 not be lost, resume commands), then [`docs/NEXT-STEPS.md`](docs/NEXT-STEPS.md) for the
